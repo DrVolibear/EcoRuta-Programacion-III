@@ -417,7 +417,7 @@ main {
 }
 
 .tarjeta,
-.kpis article {
+.kpis > div {
   min-width: 0;
   background: var(--superficie);
   border: 1px solid var(--borde);
@@ -439,7 +439,7 @@ main {
   margin-bottom: var(--esp-4);
 }
 
-.kpis article {
+.kpis > div {
   margin-bottom: 0;
   padding: var(--esp-4);
 }

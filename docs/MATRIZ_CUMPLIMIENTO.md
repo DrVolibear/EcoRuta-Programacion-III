@@ -12,13 +12,13 @@ Los objetivos específicos **OE-1 a OE-8** se evalúan a través de los requisit
 | Estado actual (v2.2.0): Cumple | 77 |
 | Estado actual (v2.2.0): Cumple parcialmente | 32 |
 | Estado actual (v2.2.0): No cumple | 4 |
-| **Con evidencia final de cumplimiento (v2.3.0)** | **109** |
+| **Con evidencia final de cumplimiento (v2.3.0)** | **110** |
 | Con prueba automática y todas sus comprobaciones correctas | 107 de 107 |
-| Pendientes o no verificables sin decisión del equipo / documentos | 4 |
+| Pendientes o no verificables sin decisión del equipo / documentos | 3 |
 | Pruebas automáticas por requisito (`pruebas_matriz.mjs`) | 234/234 correctas |
 | Pruebas de aceptación del encargo (`pruebas_v221.mjs`) | 141/141 correctas |
 
-> Un requisito **no** se declara cumplido sin evidencia. Los 4 que quedan abiertos (tabla al final) dependen de una decisión del equipo, de un documento o de un servicio externo; no se resolvieron inventando datos.
+> Un requisito **no** se declara cumplido sin evidencia. Los 3 que quedan abiertos (tabla al final) dependen de una decisión del equipo, de un documento o de un servicio externo; no se resolvieron inventando datos.
 
 ## Cómo reproducir
 
@@ -118,7 +118,7 @@ La etiqueta de la columna «Prueba» (`rf01`, `css`, `f1`…) es el prefijo `[et
 | 7.1-f | Registro completable solo con teclado, con foco visible | envios.js | Cumple | Verificar con prueba de teclado | `teclado` · todos los campos de la solicitud se alcanzan con Tab y se llenan con el teclado (+2) | ✅ Cumple · 3/3 comprobaciones |
 | 7.1-g | Un h1 por vista y sin saltos de nivel | index.html | Cumple | Verificar por script | `h1` · cada una de las 8 vistas tiene exactamente un h1 (+1) | ✅ Cumple · 2/2 comprobaciones |
 | 7.1-h | <noscript> que informa y explica qué hacer | index.html | Cumple | Ninguno | `noscript` · existe <noscript> que explica que se requiere JavaScript y qué hacer | ✅ Cumple · 1/1 comprobaciones |
-| 7.1-i | HTML válido en el validador del W3C | index.html | Cumple parcialmente | No hay validador oficial disponible sin red: lint estructural propio | Revisión manual / documental | ⚠️ No verificable aquí. No hay acceso al validador del W3C sin red. Se hizo una revisión estructural propia (etiquetas cerradas y anidadas, ids únicos, `for`/`id`, sin atributos obsoletos). Validar `index.html` en validator.w3.org antes de entregar. |
+| 7.1-i | HTML válido en el validador del W3C | index.html | Cumple parcialmente | No hay validador oficial disponible sin red: lint estructural propio | Revisión manual / documental | ✅ Cumple (revisión manual). Validado con el Nu Html Checker (vnu 26.11.28, el mismo motor de validator.w3.org/nu) el 29-11-2026: 0 errores, 0 advertencias y 0 avisos en `index.html`, y 0 errores en el DOM generado con los datos de demostración (`node pruebas/validar_html.mjs`). |
 | 7.2-a | CSS Grid para la estructura global y Flexbox para componentes | estilos.css | Cumple | Ninguno | `css` · sin !important (+13) | ✅ Cumple · 14/14 comprobaciones |
 | 7.2-b | Mobile-First: base angosta y media queries hacia arriba, ≥3 puntos de quiebre | estilos.css | Cumple parcialmente | Consolidar con min-width únicamente | `css` · sin !important (+13) | ✅ Cumple · 14/14 comprobaciones |
 | 7.2-c | Propiedades personalizadas en :root; nomenclatura limpia y documentada | estilos.css | Cumple parcialmente | Documentar el sistema de tokens | `css` · sin !important (+13) | ✅ Cumple · 14/14 comprobaciones |
@@ -181,7 +181,6 @@ La etiqueta de la columna «Prueba» (`rf01`, `css`, `f1`…) es el prefijo `[et
 | N.º | Situación | Qué falta |
 | --- | --- | --- |
 | RN-14 | Parcial (informe) | El documento escrito (sección 8.2) cita las fuentes (GLEC 3.1 y los factores del IMN) con su fecha de consulta, pero los cuatro factores de `datos.json` son parámetros indicativos que no se derivan de ellas con un cálculo trazable; la diferencia de escala se declara en la sección 8.4. Para cerrarlo, recalibrar los factores en `datos.json` con un consumo medido por vehículo. |
-| 7.1-i | No verificable aquí | No hay acceso al validador del W3C sin red. Se hizo una revisión estructural propia (etiquetas cerradas y anidadas, ids únicos, `for`/`id`, sin atributos obsoletos). Validar `index.html` en validator.w3.org antes de entregar. |
 | OE-9 | No verificable desde el código | Ramas, pull requests revisados, commits repartidos y bitácora dependen del repositorio Git del equipo. El README trae la plantilla de bitácora. |
 | OE-10 | Parcial (documentos) | El manual de usuario ya está hecho (`docs/MANUAL_DE_USUARIO.docx`, `.pdf` y `.md`, con capturas en `docs/manual/`). El informe técnico en Word (APA 7) está en `docs/`. Siguen fuera del código: la presentación, las bitácoras firmadas y la defensa oral. |
 

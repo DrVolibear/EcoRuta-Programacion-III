@@ -116,7 +116,8 @@ export function vincularRangoFechas(desde, hasta, { hoy, avisar }) {
   const MENSAJE = "Hasta no puede ser anterior a Desde.";
   const sincronizar = () => {
     desde.max = hasta.value && hasta.value < hoy ? hasta.value : hoy;
-    hasta.min = desde.value || "";
+    if (desde.value) hasta.min = desde.value;
+    else hasta.removeAttribute("min"); // min="" no es una fecha válida en HTML
     hasta.max = hoy;
   };
   const invalido = () => Boolean(desde.value && hasta.value && hasta.value < desde.value);

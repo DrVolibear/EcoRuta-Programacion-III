@@ -122,7 +122,7 @@
  {
   "nombre": "[rf09] el cliente se guarda con identificación, nombre, teléfono, correo, dirección y provincia",
   "ok": true,
-  "detalle": "{\"id\":\"d749de95-cf07-4071-80f5-41595a587e1c\",\"identificacion\":\"1-2345-6789\",\"nombre\":\"Cliente de Prueba\",\"telefono\":\"8888-1234\",\"correo\":\"prueba@correo.com\",\"direccion\":\"Avenida 1, San José\",\"codigoPostal\":\"10101\",\"provincia\":\"San José\",\"activo\":true,\"estado\":\"activo\",\"fechaRegistro\":\"2026-11-26T01:46:22.903Z\"}"
+  "detalle": "{\"id\":\"16d71db2-ede1-4338-b4be-508eb6a4ed82\",\"identificacion\":\"1-2345-6789\",\"nombre\":\"Cliente de Prueba\",\"telefono\":\"8888-1234\",\"correo\":\"prueba@correo.com\",\"direccion\":\"Avenida 1, San José\",\"codigoPostal\":\"10101\",\"provincia\":\"San José\",\"activo\":true,\"estado\":\"activo\",\"fechaRegistro\":\"2026-11-30T03:06:23.344Z\"}"
  },
  {
   "nombre": "[rf09] la identificación es única (duplicado rechazado)",
@@ -262,7 +262,7 @@
  {
   "nombre": "[rf24] la ruta guarda destino, modalidad, fecha de salida y envíos asignados (vacía al crearse)",
   "ok": true,
-  "detalle": "{\"codigo\":\"RUTA-2026-0006\",\"sucursalDestino\":\"HER-01\",\"modalidad\":\"consolidado\",\"fechaSalida\":\"2026-11-27T19:46\",\"capacidadPeso\":500,\"capacidadCantidad\":10,\"envios\":[],\"estado\":\"abierta\",\"emisionesTotales\":0,\"ahorroConsolidacion\":0,\"fechaCreacion\":\"2026-11-26T01:46:31.969Z\"}"
+  "detalle": "{\"codigo\":\"RUTA-2026-0006\",\"sucursalDestino\":\"HER-01\",\"modalidad\":\"consolidado\",\"fechaSalida\":\"2026-12-01T21:06\",\"capacidadPeso\":500,\"capacidadCantidad\":10,\"envios\":[],\"estado\":\"abierta\",\"emisionesTotales\":0,\"ahorroConsolidacion\":0,\"fechaCreacion\":\"2026-11-30T03:06:32.646Z\"}"
  },
  {
   "nombre": "[rf24] aparece en la lista de rutas",
@@ -432,7 +432,7 @@
  {
   "nombre": "[rf26] el aviso de despacho compara furgonetas individuales con el viaje consolidado",
   "ok": true,
-  "detalle": "Confirmar despacho RUTA-2026-0003 hacia Heredia Centro en Camión consolidado. 3 paquetes, 47.5 kg, salida 26/11/2026, 7:45:00 p. m., emisiones consolidadas 1.485 kg CO₂e frente a 2.745 kg CO₂e en furg"
+  "detalle": "Confirmar despacho RUTA-2026-0003 hacia Heredia Centro en Camión consolidado. 3 paquetes, 47.5 kg, salida 30/11/2026, 9:05:00 p. m., emisiones consolidadas 1.485 kg CO₂e frente a 2.745 kg CO₂e en furg"
  },
  {
   "nombre": "[rf26] al despachar se guarda el resultado de la consolidación (ahorro, %, viajes y km evitados)",
@@ -462,7 +462,7 @@
  {
   "nombre": "[rf31] compatibilidad: una guía consolidada cobrada antes del RF-31 explica por qué no tiene descuento",
   "ok": true,
-  "detalle": "Identificación\nGuía\nENV-2026-00002\nEstado\nEntregado\nRegistro\n12/11/2026, 7:45:58 p. m.\nRuta\nRUTA-2026-0001\nPersonas\nRemi"
+  "detalle": "Identificación\nGuía\nENV-2026-00002\nEstado\nEntregado\nRegistro\n16/11/2026, 9:05:59 p. m.\nRuta\nRUTA-2026-0001\nPersonas\nRemi"
  },
  {
   "nombre": "[rf26] el catálogo muestra la furgoneta individual como referencia del ahorro",
@@ -472,7 +472,7 @@
  {
   "nombre": "[rf32] el detalle desglosa base, peso, distancia, subtotal, cada recargo, descuento y total",
   "ok": true,
-  "detalle": "Identificación\nGuía\nENV-2026-00044\nEstado\nRegistrado\nRegistro\n25/11/2026, 7:46:4"
+  "detalle": "Identificación\nGuía\nENV-2026-00044\nEstado\nRegistrado\nRegistro\n29/11/2026, 9:06:4"
  },
  {
   "nombre": "[rf32] cada fila explica la regla aplicada (porcentaje o fórmula)",
@@ -517,12 +517,12 @@
  {
   "nombre": "[rf36] cada cambio guarda estado anterior, estado nuevo y fecha-hora ISO",
   "ok": true,
-  "detalle": "{\"estadoAnterior\":\"registrado\",\"estado\":\"en bodega\",\"fecha\":\"2026-11-26T01:46:41.498Z\",\"detalle\":\"Cambio manual de registrado a en bodega\"}"
+  "detalle": "{\"estadoAnterior\":\"registrado\",\"estado\":\"en bodega\",\"fecha\":\"2026-11-30T03:06:42.322Z\",\"detalle\":\"Cambio manual de registrado a en bodega\"}"
  },
  {
   "nombre": "[rf36] la línea de tiempo muestra el cambio con fecha y hora",
   "ok": true,
-  "detalle": "Registrado → En bodega\n\nCambio manual de registrado a en bodega\n\n25/11/2026, 7:46:41 p. m.\nInicio → "
+  "detalle": "Registrado → En bodega\n\nCambio manual de registrado a en bodega\n\n29/11/2026, 9:06:42 p. m.\nInicio → "
  },
  {
   "nombre": "[rf38] estado + sucursal combinados dan la intersección esperada",
@@ -677,7 +677,7 @@
  {
   "nombre": "[rf51] filtrar por rango de fechas recalcula los indicadores",
   "ok": true,
-  "detalle": "5 vs 5"
+  "detalle": "6 vs 6"
  },
  {
   "nombre": "[rf52] al registrar un envío el panel sube +1 sin recargar la página",
@@ -697,7 +697,7 @@
  {
   "nombre": "[rf55] la exportación descarga un .json con clientes, envíos, rutas y configuración",
   "ok": true,
-  "detalle": "ecoruta-respaldo-2026-11-26.json"
+  "detalle": "ecoruta-respaldo-2026-11-30.json"
  },
  {
   "nombre": "[rf56] un archivo inválido se rechaza con mensaje y sin tocar los datos",
@@ -847,7 +847,7 @@
  {
   "nombre": "[sem] los div son minoría frente a los elementos semánticos (sin «divitis»)",
   "ok": true,
-  "detalle": "47 div vs 79 semánticos"
+  "detalle": "58 div vs 68 semánticos"
  },
  {
   "nombre": "[sem] no hay atributos de estilo en línea fuera de las barras/dona dinámicas ni <center>/<font>",

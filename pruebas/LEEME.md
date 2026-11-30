@@ -46,6 +46,7 @@ Cada script levanta su propio servidor estático (sin dependencias) y abre la ap
 | `capturas.mjs` | Capturas de pantalla de las vistas (claro/oscuro, 390/820/1280 px) |
 | `capturas_manual.mjs` | Genera las capturas de `docs/manual/` con los datos de demostración |
 | `construir_manual.sh`, `construir_manual.py` | Convierten `docs/MANUAL_DE_USUARIO.md` en `.docx` (Times New Roman 12, A4) y `.pdf`; requieren pandoc, python-docx y LibreOffice |
+| `validar_html.mjs` | Valida `index.html` y el DOM generado con el Nu Html Checker (requiere Java y `npm i --no-save vnu-jar`) |
 | `medicion.mjs` | Mide peticiones, bytes, tiempos de carga y nodos del DOM (sección 9.3 del documento escrito) |
 | `simulacion.mjs` | Simula la consolidación con las funciones reales de `js/reglas.js` (sección 10) |
 | `kpi.mjs`, `datos_informe.mjs` | Leen los indicadores y las emisiones por sucursal de la demostración (sección 11.4) |

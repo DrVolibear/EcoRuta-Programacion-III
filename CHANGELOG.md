@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## Validación HTML (29-11-2026)
+
+- `index.html` pasa el Nu Html Checker (motor de validator.w3.org) con 0 errores, 0 advertencias y 0 avisos; el DOM generado con los datos de demostración también queda sin errores.
+- Correcciones: se quitó `aria-expanded` del campo de búsqueda (no válido en un `input type="search"`), `autocomplete="address-line1"` en la dirección, opción vacía «Seleccione» en las listas obligatorias, los indicadores del panel y los filtros pasan de `article` a `div`, la zona de impresión de `section` a `div`, sin barras finales en elementos vacíos y sin `min=""` en los filtros de fecha.
+- Nuevo `pruebas/validar_html.mjs` para repetir la validación. La matriz queda en 110 de 113 requisitos con evidencia final.
+
 ## v2.3.0
 
 Cierra los dos requisitos que habían quedado abiertos (RF-26 y RF-31) con la política que el profesor pidió definir y justificar. Detalle y justificación en `docs/POLITICA_ECOLOGICA.md`; evidencia en `docs/MATRIZ_CUMPLIMIENTO.md`.

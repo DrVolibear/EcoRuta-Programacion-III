@@ -480,7 +480,7 @@ async function llenarCliente(page, o = {}) {
   await page.fill("#filtroFechaHasta", ayer(2));
   verificar("P12 al corregir el rango desaparece el error y vuelve la tabla", (await page.locator("#error-filtroFechaHasta").isHidden()) && await page.locator("#tablaEnvios tr[data-guia]").count() >= 0);
   await page.click("#limpiarFiltrosEnvios");
-  verificar("P12 «Limpiar filtros» restablece las fechas y los límites", (await page.inputValue("#filtroFechaDesde")) === "" && (await page.getAttribute("#filtroFechaHasta", "min")) === "");
+  verificar("P12 «Limpiar filtros» restablece las fechas y los límites", (await page.inputValue("#filtroFechaDesde")) === "" && !(await page.getAttribute("#filtroFechaHasta", "min")));
   // mismo rango en el panel
   await ir(page, "panel");
   await page.fill("#panelFechaDesde", ayer(3));

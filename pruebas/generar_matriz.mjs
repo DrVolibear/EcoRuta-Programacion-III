@@ -24,7 +24,7 @@ const resolver = (etiqueta) => {
 // Requisitos que no se pueden comprobar con una prueba automática: veredicto final razonado
 const MANUAL = {
   "RN-14": ["Parcial (informe)", "El documento escrito (sección 8.2) cita las fuentes (GLEC 3.1 y los factores del IMN) con su fecha de consulta, pero los cuatro factores de `datos.json` son parámetros indicativos que no se derivan de ellas con un cálculo trazable; la diferencia de escala se declara en la sección 8.4. Para cerrarlo, recalibrar los factores en `datos.json` con un consumo medido por vehículo."],
-  "7.1-i": ["No verificable aquí", "No hay acceso al validador del W3C sin red. Se hizo una revisión estructural propia (etiquetas cerradas y anidadas, ids únicos, `for`/`id`, sin atributos obsoletos). Validar `index.html` en validator.w3.org antes de entregar."],
+  "7.1-i": ["Cumple (revisión manual)", "Validado con el Nu Html Checker (vnu 26.11.28, el mismo motor de validator.w3.org/nu) el 29-11-2026: 0 errores, 0 advertencias y 0 avisos en `index.html`, y 0 errores en el DOM generado con los datos de demostración (`node pruebas/validar_html.mjs`)."],
   "7.4-g": ["Cumple (revisión manual)", "Funciones, variables y archivos están en español y siguen el mismo criterio (`calcularTarifa`, `esRetenido`, `sucursalOrigen`, …)."],
   "8-a": ["Cumple con diferencias documentadas", "Las cuatro entidades existen con todos sus atributos; algunos nombres difieren del ejemplo (p. ej. `pesoReal` y no `pesoRealKg`) y se conservaron para no romper los datos guardados. Correspondencia completa en `docs/MODELO_DATOS.md`."],
   "OE-9": ["No verificable desde el código", "Ramas, pull requests revisados, commits repartidos y bitácora dependen del repositorio Git del equipo. El README trae la plantilla de bitácora."],

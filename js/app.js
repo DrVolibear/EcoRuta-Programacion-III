@@ -341,7 +341,6 @@ function iniciarBusquedaGlobal() {
     caja.hidden = true;
     caja.innerHTML = "";
     resultados = [];
-    campo.setAttribute("aria-expanded", "false");
   };
   const elegir = (indice) => {
     const resultado = resultados[indice];
@@ -364,7 +363,6 @@ function iniciarBusquedaGlobal() {
           .join("")
       : '<p class="vacio">No hay coincidencias de guía, cliente ni ruta.</p>';
     caja.hidden = false;
-    campo.setAttribute("aria-expanded", "true");
   });
   caja.addEventListener("click", (ev) => {
     const boton = ev.target.closest("[data-resultado]");

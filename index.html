@@ -1,15 +1,14 @@
 <!doctype html>
 <html lang="es" data-tema="automatico">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta
       name="description"
-      content="EcoRuta: gestión logística de bajo impacto para EcoEnvíos S.A."
-    />
+      content="EcoRuta: gestión logística de bajo impacto para EcoEnvíos S.A.">
     <title>EcoRuta | Logística sostenible</title>
-    <link rel="stylesheet" href="css/estilos.css" />
-    <link rel="stylesheet" href="css/impresion.css" media="print" />
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/impresion.css" media="print">
     <script type="module" src="js/app.js"></script>
   </head>
   <body>
@@ -69,9 +68,7 @@
               type="search"
               placeholder="Buscar guía, cliente o ruta"
               autocomplete="off"
-              aria-controls="resultadosGlobales"
-              aria-expanded="false"
-            />
+              aria-controls="resultadosGlobales">
             <div
               id="resultadosGlobales"
               class="resultados-globales"
@@ -90,9 +87,9 @@
             <p class="sobrelinea">M8</p>
             <h1>Panel de sostenibilidad</h1>
           </header>
-          <article class="tarjeta filtros-envios">
-            <label for="panelFechaDesde">Desde<input id="panelFechaDesde" type="date" /></label>
-            <label for="panelFechaHasta">Hasta<input id="panelFechaHasta" type="date" /></label>
+          <div class="tarjeta filtros-envios">
+            <label for="panelFechaDesde">Desde<input id="panelFechaDesde" type="date"></label>
+            <label for="panelFechaHasta">Hasta<input id="panelFechaHasta" type="date"></label>
             <label for="panelSucursal"
               >Sucursal
               <select id="panelSucursal">
@@ -100,21 +97,21 @@
               </select>
             </label>
             <button id="limpiarPanel" type="button" class="secundario">Limpiar panel</button>
-          </article>
+          </div>
           <div class="kpis" aria-live="polite">
-            <article><span>Envíos</span><strong id="kpiEnvios">0</strong></article>
-            <article><span>Facturado</span><strong id="kpiFacturado">₡0</strong></article>
-            <article><span>Tarifa promedio</span><strong id="kpiPromedio">₡0</strong></article>
-            <article><span>Peso facturable</span><strong id="kpiPeso">0 kg</strong></article>
-            <article><span>Emisiones</span><strong id="kpiEmisiones">0 kg</strong></article>
-            <article>
+            <div><span>Envíos</span><strong id="kpiEnvios">0</strong></div>
+            <div><span>Facturado</span><strong id="kpiFacturado">₡0</strong></div>
+            <div><span>Tarifa promedio</span><strong id="kpiPromedio">₡0</strong></div>
+            <div><span>Peso facturable</span><strong id="kpiPeso">0 kg</strong></div>
+            <div><span>Emisiones</span><strong id="kpiEmisiones">0 kg</strong></div>
+            <div>
               <span>Evitadas (modalidad limpia)</span><strong id="kpiEvitadasLimpias">0 kg</strong>
-            </article>
-            <article>
+            </div>
+            <div>
               <span>Evitadas (consolidación)</span
               ><strong id="kpiEvitadasConsolidadas">0 kg</strong>
-            </article>
-            <article><span>Baja emisión</span><strong id="kpiPorcentajeLimpio">0%</strong></article>
+            </div>
+            <div><span>Baja emisión</span><strong id="kpiPorcentajeLimpio">0%</strong></div>
           </div>
           <div class="dos-columnas">
             <article class="tarjeta">
@@ -155,7 +152,7 @@
             <article class="tarjeta">
               <h2 id="tituloCliente">Nuevo cliente</h2>
               <form id="formCliente">
-                <input id="clienteId" type="hidden" />
+                <input id="clienteId" type="hidden">
                 <fieldset>
                   <legend>Datos del cliente (* obligatorio)</legend>
                   <label for="identificacion">Identificación *</label>
@@ -165,10 +162,9 @@
                     maxlength="20"
                     pattern="[0-9\-]{7,20}"
                     inputmode="numeric"
-                    autocomplete="off"
-                  />
+                    autocomplete="off">
                   <label for="nombre">Nombre *</label>
-                  <input id="nombre" required maxlength="80" autocomplete="name" />
+                  <input id="nombre" required maxlength="80" autocomplete="name">
                   <label for="telefono">Teléfono *</label>
                   <input
                     id="telefono"
@@ -178,8 +174,7 @@
                     pattern="[0-9]{4}-[0-9]{4}"
                     placeholder="8888-8888"
                     inputmode="numeric"
-                    autocomplete="tel"
-                  />
+                    autocomplete="tel">
                   <label for="correo">Correo *</label>
                   <input
                     id="correo"
@@ -187,10 +182,9 @@
                     required
                     maxlength="120"
                     pattern="[^\s@]+@[^\s@]+\.[^\s@.]+"
-                    autocomplete="email"
-                  />
+                    autocomplete="email">
                   <label for="direccion">Dirección *</label>
-                  <input id="direccion" required maxlength="160" autocomplete="street-address" />
+                  <input id="direccion" required maxlength="160" autocomplete="address-line1">
                   <label for="codigoPostal">Código postal *</label>
                   <input
                     id="codigoPostal"
@@ -198,8 +192,7 @@
                     pattern="[0-9]{5}"
                     maxlength="5"
                     inputmode="numeric"
-                    autocomplete="postal-code"
-                  />
+                    autocomplete="postal-code">
                   <label for="provincia">Provincia *</label>
                   <select id="provincia" required>
                     <option value="">Seleccione</option>
@@ -227,8 +220,7 @@
                 id="buscarCliente"
                 type="search"
                 placeholder="Nombre, identificación o correo"
-                autocomplete="off"
-              />
+                autocomplete="off">
               <div class="tabla-scroll">
                 <table class="tabla-clientes">
                   <caption>
@@ -269,7 +261,7 @@
             <article class="tarjeta">
               <h2>Nueva solicitud (* obligatorio)</h2>
               <form id="formEnvio">
-                <input id="guiaEdicion" type="hidden" />
+                <input id="guiaEdicion" type="hidden">
                 <fieldset>
                   <legend>Personas</legend>
                   <label for="buscarRemitente">Buscar remitente</label>
@@ -277,28 +269,26 @@
                     id="buscarRemitente"
                     type="search"
                     placeholder="Nombre, ID o correo"
-                    autocomplete="off"
-                  />
+                    autocomplete="off">
                   <label for="remitente">Remitente *</label>
-                  <select id="remitente" required></select>
+                  <select id="remitente" required><option value="">Seleccione</option></select>
                   <small id="datosRemitente" class="texto-ayuda" aria-live="polite"></small>
                   <label for="buscarDestinatario">Buscar destinatario</label>
                   <input
                     id="buscarDestinatario"
                     type="search"
                     placeholder="Nombre, ID o correo"
-                    autocomplete="off"
-                  />
+                    autocomplete="off">
                   <label for="destinatario">Destinatario *</label>
-                  <select id="destinatario" required></select>
+                  <select id="destinatario" required><option value="">Seleccione</option></select>
                   <small id="datosDestinatario" class="texto-ayuda" aria-live="polite"></small>
                 </fieldset>
                 <fieldset>
                   <legend>Trayecto y paquete</legend>
                   <label for="origen">Origen *</label>
-                  <select id="origen" required></select>
+                  <select id="origen" required><option value="">Seleccione</option></select>
                   <label for="destino">Destino *</label>
-                  <select id="destino" required></select>
+                  <select id="destino" required><option value="">Seleccione</option></select>
                   <label for="peso">Peso real (kg) *</label>
                   <span class="campo-unidad">
                     <input
@@ -308,8 +298,7 @@
                       max="500"
                       step="0.1"
                       inputmode="decimal"
-                      required
-                    />
+                      required>
                     <span class="unidad" aria-hidden="true">kg</span>
                   </span>
                   <fieldset class="dimensiones">
@@ -324,8 +313,7 @@
                           max="300"
                           step="1"
                           inputmode="numeric"
-                          required
-                        />
+                          required>
                         <span class="unidad" aria-hidden="true">cm</span>
                       </span>
                     </div>
@@ -339,8 +327,7 @@
                           max="300"
                           step="1"
                           inputmode="numeric"
-                          required
-                        />
+                          required>
                         <span class="unidad" aria-hidden="true">cm</span>
                       </span>
                     </div>
@@ -354,21 +341,21 @@
                           max="300"
                           step="1"
                           inputmode="numeric"
-                          required
-                        />
+                          required>
                         <span class="unidad" aria-hidden="true">cm</span>
                       </span>
                     </div>
                   </fieldset>
                   <label for="contenido">Contenido *</label>
                   <select id="contenido" required>
-                    <option value="general">General</option>
+                    <option value="">Seleccione</option>
+                    <option value="general" selected>General</option>
                     <option value="fragil">Frágil</option>
                     <option value="frio">Cadena de frío</option>
                   </select>
-                  <label class="check"><input id="urgente" type="checkbox" /> Urgente</label>
+                  <label class="check"><input id="urgente" type="checkbox"> Urgente</label>
                   <label class="check"
-                    ><input id="autorizacionSobredimension" type="checkbox" /> Sobredimensión
+                    ><input id="autorizacionSobredimension" type="checkbox"> Sobredimensión
                     autorizada</label
                   >
                   <label for="responsableAutorizacion" id="etiquetaResponsable"
@@ -379,8 +366,7 @@
                     maxlength="80"
                     autocomplete="off"
                     disabled
-                    aria-describedby="ayudaResponsable"
-                  />
+                    aria-describedby="ayudaResponsable">
                   <small id="ayudaResponsable" class="texto-ayuda"
                     >Se habilita al marcar Sobredimensión autorizada.</small
                   >
@@ -419,8 +405,7 @@
             </ul>
             <div class="filtros-envios">
               <label for="buscarEnvio"
-                >Texto libre<input id="buscarEnvio" type="search" autocomplete="off"
-              /></label>
+                >Texto libre<input id="buscarEnvio" type="search" autocomplete="off"></label>
               <label for="filtroModalidadEnvio"
                 >Modalidad
                 <select id="filtroModalidadEnvio">
@@ -439,8 +424,8 @@
                   <option value="">Todas</option>
                 </select>
               </label>
-              <label for="filtroFechaDesde">Desde<input id="filtroFechaDesde" type="date" /></label>
-              <label for="filtroFechaHasta">Hasta<input id="filtroFechaHasta" type="date" /></label>
+              <label for="filtroFechaDesde">Desde<input id="filtroFechaDesde" type="date"></label>
+              <label for="filtroFechaHasta">Hasta<input id="filtroFechaHasta" type="date"></label>
               <label for="cantidadEnviosPagina"
                 >Por página
                 <select id="cantidadEnviosPagina">
@@ -540,11 +525,11 @@
               <h2>Nueva ruta de despacho</h2>
               <form id="formRuta">
                 <label for="rutaDestino">Destino *</label>
-                <select id="rutaDestino" required></select>
+                <select id="rutaDestino" required><option value="">Seleccione</option></select>
                 <label for="rutaModalidad">Modalidad *</label>
-                <select id="rutaModalidad" required></select>
+                <select id="rutaModalidad" required><option value="">Seleccione</option></select>
                 <label for="rutaFechaSalida">Fecha de salida *</label>
-                <input id="rutaFechaSalida" type="datetime-local" required />
+                <input id="rutaFechaSalida" type="datetime-local" required>
                 <label for="rutaCapacidadPeso">Capacidad operativa (kg) *</label>
                 <span class="campo-unidad">
                   <input
@@ -553,15 +538,14 @@
                     min="1"
                     step="any"
                     required
-                    aria-describedby="ayudaCapacidadRuta"
-                  />
+                    aria-describedby="ayudaCapacidadRuta">
                   <span class="unidad" aria-hidden="true">kg</span>
                 </span>
                 <small id="ayudaCapacidadRuta" class="texto-ayuda" aria-live="polite"
                   >Seleccione una modalidad para cargar su capacidad máxima.</small
                 >
                 <label for="rutaCapacidadCantidad">Capacidad de paquetes *</label>
-                <input id="rutaCapacidadCantidad" type="number" min="1" step="1" required />
+                <input id="rutaCapacidadCantidad" type="number" min="1" step="1" required>
                 <button type="submit">Crear ruta</button>
               </form>
             </article>
@@ -594,8 +578,7 @@
                   pattern="ENV-[0-9]{4}-[0-9]{5}"
                   placeholder="ENV-2026-00001"
                   autocomplete="off"
-                  aria-describedby="ayudaGuia"
-                />
+                  aria-describedby="ayudaGuia">
                 <small id="ayudaGuia" class="texto-ayuda"
                   >Formato ENV-AAAA-00000. Se convierte a mayúsculas automáticamente.</small
                 >
@@ -633,7 +616,7 @@
             <div id="pendientesIngreso" class="rejilla"></div>
           </article>
           <div id="ocupacionSucursales" class="rejilla"></div>
-          <article class="tarjeta filtros-envios">
+          <div class="tarjeta filtros-envios">
             <label for="filtroInventarioSucursal"
               >Sucursal
               <select id="filtroInventarioSucursal">
@@ -646,7 +629,7 @@
                 <option value="">Todos</option>
               </select>
             </label>
-          </article>
+          </div>
           <article class="tarjeta">
             <header class="fila">
               <h2>Paquetes en inventario</h2>
@@ -699,11 +682,11 @@
               <option value="oscuro">Oscuro</option>
             </select>
             <label for="umbralOcupacion">Umbral de ocupación (%)</label>
-            <input id="umbralOcupacion" type="number" min="50" max="100" />
+            <input id="umbralOcupacion" type="number" min="50" max="100">
             <label for="diasRetencion">Días máximos en bodega</label>
-            <input id="diasRetencion" type="number" min="1" max="30" />
+            <input id="diasRetencion" type="number" min="1" max="30">
             <label for="diasRetencionFrio">Días máximos en bodega (cadena de frío)</label>
-            <input id="diasRetencionFrio" type="number" min="1" max="30" />
+            <input id="diasRetencionFrio" type="number" min="1" max="30">
           </article>
           <article class="tarjeta">
             <h2>Respaldo y datos</h2>
@@ -712,7 +695,7 @@
               <button id="exportarRespaldo" type="button">Exportar JSON</button>
               <label class="boton-archivo"
                 >Importar JSON
-                <input id="importarRespaldo" type="file" accept="application/json" hidden />
+                <input id="importarRespaldo" type="file" accept="application/json" hidden>
               </label>
               <button id="cargarDemo" type="button" class="secundario">
                 Cargar datos de demostración
@@ -766,6 +749,6 @@
     </dialog>
 
     <!-- Contenido que se imprime (la aplicación se oculta al imprimir) -->
-    <section id="zonaImpresion" class="solo-impresion" aria-hidden="true"></section>
+    <div id="zonaImpresion" class="solo-impresion" aria-hidden="true"></div>
   </body>
 </html>

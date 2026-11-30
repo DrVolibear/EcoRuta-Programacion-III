@@ -96,7 +96,6 @@ El resultado de cada requisito está en `docs/MATRIZ_CUMPLIMIENTO.md`.
 ## Pendientes que requieren decisión del equipo
 
 - **RN-14** (cubierto en parte): el documento escrito cita las fuentes y la fecha de consulta de los factores de emisión y declara que son indicativos (menores que los valores de referencia GLEC). Falta decidir si el equipo los recalibra; hacerlo cambiaría todas las cifras de emisiones.
-- **7.1**: validar `index.html` en el validador del W3C (requiere conexión; se hizo una revisión estructural propia).
 - **RF-26**: la furgoneta individual reutiliza datos del catálogo (factor del camión de combustión y capacidad de la furgoneta). Si el equipo consigue un factor propio con fuente citada, basta con editar `referencias.furgonetaIndividual` en `datos.json`.
 - **Entregables fuera del código**: el documento escrito y la presentación se entregan en el campus virtual; el manual de usuario está en `docs/`.
 
