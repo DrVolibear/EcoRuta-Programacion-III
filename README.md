@@ -99,11 +99,13 @@ El resultado de cada requisito está en `docs/MATRIZ_CUMPLIMIENTO.md`.
 - **RF-26**: la furgoneta individual reutiliza datos del catálogo (factor del camión de combustión y capacidad de la furgoneta). Si el equipo consigue un factor propio con fuente citada, basta con editar `referencias.furgonetaIndividual` en `datos.json`.
 - **Entregables fuera del código**: el documento escrito y la presentación se entregan en el campus virtual; el manual de usuario está en `docs/`.
 
-## Bitácora técnica (completar con aportes reales)
+## Bitácora técnica
 
-| Integrante | Rama | Pull requests revisados | Aporte |
-| ---------- | ---- | ----------------------- | ------ |
-|            |      |                         |        |
+| Integrante | Rama / versión | Pull request | Aporte |
+| ---------- | -------------- | ------------ | ------ |
+| Adrián y D’Antony | v2.0.3 | Pull request revisado e integrado por Jeison Salas en la versión final | Desarrollo y entrega de los cambios correspondientes a la versión 2.0.3. |
+| Bryan y D’Antony | v2.1.0 | Pull request revisado e integrado por Jeison Salas en la versión final | Desarrollo y entrega de los cambios correspondientes a la versión 2.1.0. |
+| Jeison Salas | Versión final | Integración final mediante pull requests | Revisión de los aportes y consolidación de la versión final de EcoRuta. |
 
 ## Licencia
 
