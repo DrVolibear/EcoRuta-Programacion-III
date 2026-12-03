@@ -1,6 +1,6 @@
 // M4: rutas de despacho, asignación de envíos, consolidación y cierre.
 import { guardarEstado } from "../persistencia.js";
-import { calcularConsolidacion, furgonetaIndividual } from "../reglas.js";
+import { calcularConsolidacion, furgonetaIndividual, esConsolidada } from "../reglas.js";
 import { escapar, fechaLocal, etiquetaEstado, ahoraLocalMinutos } from "../utilidades.js";
 import { activarValidacion } from "../formularios.js";
 import { solicitarCancelacion } from "../modales.js";
@@ -169,7 +169,7 @@ function crear(ev) {
   avisar(`Ruta ${codigo} creada.`);
 }
 
-/** Datos de una ruta: sus envíos vigentes, la carga y el resultado de la consolidación. */
+/** Datos de una ruta: sus envíos vigentes, la carga y el resultado ambiental. */
 function calculos(ruta) {
   ruta.envios = unicas(ruta.envios);
   const envios = ruta.envios
@@ -181,16 +181,20 @@ function calculos(ruta) {
           (e.estado === "asignado a ruta" && e.rutaAsignada === ruta.codigo)),
     );
   const vehiculo = modalidad(ruta.modalidad);
-  const consolidacion = calcularConsolidacion(
+  const consolidada = esConsolidada(vehiculo);
+  const calculo = calcularConsolidacion(
     envios,
     vehiculo,
-    furgonetaIndividual(catalogo, vehiculo),
+    consolidada ? furgonetaIndividual(catalogo, vehiculo) : vehiculo,
   );
+  const peso = calculo.peso;
+  const cantidad = calculo.cantidad;
   return {
-    ...consolidacion,
+    ...calculo,
+    consolidada,
     envios,
-    librePeso: ruta.capacidadPeso - consolidacion.peso,
-    libreCantidad: ruta.capacidadCantidad - consolidacion.cantidad,
+    librePeso: ruta.capacidadPeso - peso,
+    libreCantidad: ruta.capacidadCantidad - cantidad,
   };
 }
 
@@ -204,6 +208,20 @@ const resultadoConsolidacion = (ruta, carga) =>
 /** Texto corto del ahorro: kg CO₂e, porcentaje y viajes evitados. */
 const textoAhorro = (r) =>
   `${r.ahorro.toFixed(3)} kg CO₂e (${r.ahorroPorcentaje ?? 0} %) · ${r.viajesEvitados ?? 0} ${r.viajesEvitados === 1 ? "viaje evitado" : "viajes evitados"}`;
+/** Cantidades con singular y plural correctos. */
+const textoCantidad = (cantidad, singular, plural) =>
+  `${cantidad} ${cantidad === 1 ? singular : plural}`;
+/** Resumen ambiental segun la modalidad de la ruta. */
+function textoConfirmacionDespacho(ruta, carga) {
+  const encabezado = `${ruta.codigo} hacia ${nombreSucursal(ruta.sucursalDestino)} en ${modalidad(ruta.modalidad)?.nombre}. ${textoCantidad(carga.cantidad, "paquete", "paquetes")}, ${carga.peso.toFixed(1)} kg, salida ${fechaLocal(ruta.fechaSalida)}.`;
+  if (!carga.consolidada) {
+    return `${encabezado} Emisiones estimadas de la ruta: ${carga.emisionesConsolidadas.toFixed(3)} kg CO₂e. No podrá modificarse después.`;
+  }
+  const detalle = carga.cantidad === 1
+    ? "Esta ruta contiene un solo paquete, por lo que no genera ahorro por consolidación."
+    : `Emisiones consolidadas: ${carga.emisionesConsolidadas.toFixed(3)} kg CO₂e frente a ${carga.emisionesIndividuales.toFixed(3)} kg CO₂e en furgonetas individuales. Ahorro por consolidación: ${textoAhorro(carga)} · ${Math.round(carga.kmEvitados)} ${carga.kmEvitados === 1 ? "km evitado" : "km evitados"}.`;
+  return `${encabezado} ${detalle} No podrá modificarse después.`;
+}
 
 /** Asigna un envío en bodega a una ruta abierta compatible, sin exceder su capacidad (RN-10). */
 function asignar(ev) {
@@ -276,31 +294,35 @@ async function despachar(ruta) {
   if (carga.peso > ruta.capacidadPeso || carga.cantidad > ruta.capacidadCantidad)
     return avisar("La ruta excede su capacidad.", true);
 
-  const resumen = `${ruta.codigo} hacia ${nombreSucursal(ruta.sucursalDestino)} en ${modalidad(ruta.modalidad)?.nombre}. ${carga.cantidad} paquetes, ${carga.peso.toFixed(1)} kg, salida ${fechaLocal(ruta.fechaSalida)}, emisiones consolidadas ${carga.emisionesConsolidadas.toFixed(3)} kg CO₂e frente a ${carga.emisionesIndividuales.toFixed(3)} kg CO₂e en furgonetas individuales. Ahorro por consolidación: ${textoAhorro(carga)}. No podrá modificarse después.`;
+  const resumen = textoConfirmacionDespacho(ruta, carga);
   if (!(await confirmar("Confirmar despacho", resumen))) return;
   if (ruta.estado !== "abierta") return avisar("La ruta ya no está abierta.", true);
 
   const ahora = new Date().toISOString();
   ruta.estado = "en ruta";
   ruta.emisionesTotales = carga.emisionesConsolidadas;
-  ruta.ahorroConsolidacion = carga.ahorro;
-  ruta.consolidacion = {
-    emisionesIndividuales: carga.emisionesIndividuales,
-    emisionesConsolidadas: carga.emisionesConsolidadas,
-    ahorro: carga.ahorro,
-    ahorroPorcentaje: carga.ahorroPorcentaje,
-    viajesIndividuales: carga.viajesIndividuales,
-    viajesConsolidados: carga.viajesConsolidados,
-    viajesEvitados: carga.viajesEvitados,
-    kmEvitados: carga.kmEvitados,
-  };
+  ruta.ahorroConsolidacion = carga.consolidada ? carga.ahorro : 0;
+  if (carga.consolidada) {
+    ruta.consolidacion = {
+      emisionesIndividuales: carga.emisionesIndividuales,
+      emisionesConsolidadas: carga.emisionesConsolidadas,
+      ahorro: carga.ahorro,
+      ahorroPorcentaje: carga.ahorroPorcentaje,
+      viajesIndividuales: carga.viajesIndividuales,
+      viajesConsolidados: carga.viajesConsolidados,
+      viajesEvitados: carga.viajesEvitados,
+      kmEvitados: carga.kmEvitados,
+    };
+  } else {
+    delete ruta.consolidacion;
+  }
   ruta.fechaSalidaReal = ahora;
   carga.envios.forEach((e) => {
     const anterior = e.estado;
     e.estado = "en ruta";
-    e.emisionesEvitadasConsolidacionKgCO2e = Number(
-      (carga.ahorro / carga.envios.length).toFixed(3),
-    );
+    e.emisionesEvitadasConsolidacionKgCO2e = carga.consolidada
+      ? Number((carga.ahorro / carga.envios.length).toFixed(3))
+      : 0;
     e.historial.push({
       estadoAnterior: anterior,
       estado: "en ruta",
@@ -403,6 +425,9 @@ function htmlRuta(ruta) {
   const carga = calculos(ruta);
   const consolidacion = resultadoConsolidacion(ruta, carga);
   const porcentaje = Math.min(100, (carga.peso / ruta.capacidadPeso) * 100);
+  const resumenAmbiental = carga.consolidada
+    ? `<dl class="datos consolidacion" aria-label="Ahorro por consolidación de ${escapar(ruta.codigo)}"><div class="dato"><dt>En furgonetas individuales</dt><dd>${consolidacion.emisionesIndividuales.toFixed(3)} kg CO₂e · ${consolidacion.viajesIndividuales} ${consolidacion.viajesIndividuales === 1 ? "viaje" : "viajes"}</dd></div><div class="dato"><dt>Consolidado</dt><dd>${consolidacion.emisionesConsolidadas.toFixed(3)} kg CO₂e · ${consolidacion.viajesConsolidados} ${consolidacion.viajesConsolidados === 1 ? "viaje" : "viajes"}</dd></div><div class="dato"><dt>Ahorro por consolidación</dt><dd><strong>${textoAhorro(consolidacion)}</strong> · ${Math.round(consolidacion.kmEvitados)} ${consolidacion.kmEvitados === 1 ? "km evitado" : "km evitados"}</dd></div></dl>`
+    : `<dl class="datos" aria-label="Emisiones estimadas de ${escapar(ruta.codigo)}"><div class="dato"><dt>Emisiones estimadas de la ruta</dt><dd>${carga.emisionesConsolidadas.toFixed(3)} kg CO₂e</dd></div></dl>`;
   const abierta = ruta.estado === "abierta";
   const codigo = escapar(ruta.codigo);
   const botones = `${
@@ -414,7 +439,7 @@ function htmlRuta(ruta) {
       ? `<button type="button" class="peligro" data-accion="cancelar" data-ruta="${codigo}" aria-label="Cancelar ${codigo}">Cancelar ruta</button>`
       : ""
   }`;
-  return `<article id="ruta-${codigo}" class="tarjeta ${ruta.estado === "cancelada" ? "ruta-cancelada" : ""}"><header class="fila"><div><h3>${codigo}</h3><p>${escapar(nombreSucursal(ruta.sucursalDestino))} · ${escapar(modalidad(ruta.modalidad)?.nombre ?? "")} · <span class="estado estado-ruta-${escapar(ruta.estado.replace(/\s+/g, "-"))}">${escapar(etiquetaEstado(ruta.estado))}</span></p></div><div class="acciones">${botones}</div></header><p>Peso facturable ${carga.peso.toFixed(1)}/${ruta.capacidadPeso} kg · Paquetes ${carga.cantidad}/${ruta.capacidadCantidad} · Libre ${carga.librePeso.toFixed(1)} kg y ${carga.libreCantidad} paquetes</p><progress max="100" value="${porcentaje}" aria-label="Ocupación de ${codigo}"></progress><dl class="datos consolidacion" aria-label="Ahorro por consolidación de ${codigo}"><div class="dato"><dt>En furgonetas individuales</dt><dd>${consolidacion.emisionesIndividuales.toFixed(3)} kg CO₂e · ${consolidacion.viajesIndividuales} ${consolidacion.viajesIndividuales === 1 ? "viaje" : "viajes"}</dd></div><div class="dato"><dt>Consolidado</dt><dd>${consolidacion.emisionesConsolidadas.toFixed(3)} kg CO₂e · ${consolidacion.viajesConsolidados} ${consolidacion.viajesConsolidados === 1 ? "viaje" : "viajes"}</dd></div><div class="dato"><dt>Ahorro por consolidación</dt><dd><strong>${textoAhorro(consolidacion)}</strong> · ${Math.round(consolidacion.kmEvitados)} km evitados</dd></div></dl>${
+  return `<article id="ruta-${codigo}" class="tarjeta ${ruta.estado === "cancelada" ? "ruta-cancelada" : ""}"><header class="fila"><div><h3>${codigo}</h3><p>${escapar(nombreSucursal(ruta.sucursalDestino))} · ${escapar(modalidad(ruta.modalidad)?.nombre ?? "")} · <span class="estado estado-ruta-${escapar(ruta.estado.replace(/\s+/g, "-"))}">${escapar(etiquetaEstado(ruta.estado))}</span></p></div><div class="acciones">${botones}</div></header><p>Peso facturable ${carga.peso.toFixed(1)}/${ruta.capacidadPeso} kg · Paquetes ${carga.cantidad}/${ruta.capacidadCantidad} · Libre ${carga.librePeso.toFixed(1)} kg y ${carga.libreCantidad} paquetes</p><progress max="100" value="${porcentaje}" aria-label="Ocupación de ${codigo}"></progress>${resumenAmbiental}${
     ruta.estado === "cancelada"
       ? `<p class="nota">Cancelada: ${escapar(ruta.motivoCancelacion ?? "")}</p>`
       : ""

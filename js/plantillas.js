@@ -1,6 +1,6 @@
 // Plantillas HTML compartidas por varias vistas (detalle, seguimiento, impresión).
 // Solo construyen texto a partir de los datos que reciben: no tocan el DOM.
-import { desgloseTarifa, moneda, esRetenido, textoDias, diasEnBodega } from "./reglas.js";
+import { desgloseTarifa, moneda, esRetenido, textoDias, diasEnBodega, esConsolidada } from "./reglas.js";
 import { escapar, etiquetaEstado, claseEstado, fechaLocal } from "./utilidades.js";
 
 const CONTENIDOS = { general: "General", fragil: "Frágil", frio: "Cadena de frío" };
@@ -114,6 +114,13 @@ export function htmlGuiaDespacho(ruta, calculo, { estado, catalogo }) {
   const nombreSucursal = (c) => catalogo.sucursales.find((s) => s.codigo === c)?.nombre ?? c;
   const modalidad = catalogo.modalidades.find((m) => m.codigo === ruta.modalidad);
   const cliente = (id) => estado.clientes.find((c) => c.id === id)?.nombre ?? "No disponible";
+  const textoCantidad = (cantidad, singular, plural) =>
+    `${cantidad} ${cantidad === 1 ? singular : plural}`;
+  const resumenAmbiental = esConsolidada(modalidad)
+    ? fila("Emisiones en furgonetas individuales", `${calculo.emisionesIndividuales.toFixed(3)} kg CO₂e (${textoCantidad(calculo.viajesIndividuales, "viaje", "viajes")})`) +
+      fila("Emisiones consolidadas", `${calculo.emisionesConsolidadas.toFixed(3)} kg CO₂e (${textoCantidad(calculo.viajesConsolidados, "viaje", "viajes")})`) +
+      fila("Ahorro por consolidación", `${calculo.ahorro.toFixed(3)} kg CO₂e (${calculo.ahorroPorcentaje ?? 0} %) · ${textoCantidad(calculo.viajesEvitados ?? 0, "viaje evitado", "viajes evitados")}`)
+    : fila("Emisiones estimadas de la ruta", `${calculo.emisionesConsolidadas.toFixed(3)} kg CO₂e`);
   const filas = calculo.envios
     .map(
       (e) =>
@@ -122,7 +129,7 @@ export function htmlGuiaDespacho(ruta, calculo, { estado, catalogo }) {
     .join("");
   return `<article class="guia-despacho">
 <h2>Guía de despacho ${escapar(ruta.codigo)}</h2>
-<dl class="datos">${fila("Destino", escapar(nombreSucursal(ruta.sucursalDestino)))}${fila("Modalidad", escapar(modalidad?.nombre ?? ruta.modalidad))}${fila("Salida programada", fechaLocal(ruta.fechaSalida))}${fila("Estado de la ruta", escapar(etiquetaEstado(ruta.estado)))}${fila("Capacidad", `${ruta.capacidadPeso} kg · ${ruta.capacidadCantidad} paquetes`)}${fila("Cargado", `${calculo.peso.toFixed(1)} kg facturables · ${calculo.cantidad} paquetes`)}${fila("Emisiones en furgonetas individuales", `${calculo.emisionesIndividuales.toFixed(3)} kg CO₂e (${calculo.viajesIndividuales} viajes)`)}${fila("Emisiones consolidadas", `${calculo.emisionesConsolidadas.toFixed(3)} kg CO₂e (${calculo.viajesConsolidados} ${calculo.viajesConsolidados === 1 ? "viaje" : "viajes"})`)}${fila("Ahorro por consolidación", `${calculo.ahorro.toFixed(3)} kg CO₂e (${calculo.ahorroPorcentaje ?? 0} %) · ${calculo.viajesEvitados ?? 0} ${calculo.viajesEvitados === 1 ? "viaje evitado" : "viajes evitados"}`)}</dl>
+<dl class="datos">${fila("Destino", escapar(nombreSucursal(ruta.sucursalDestino)))}${fila("Modalidad", escapar(modalidad?.nombre ?? ruta.modalidad))}${fila("Salida programada", fechaLocal(ruta.fechaSalida))}${fila("Estado de la ruta", escapar(etiquetaEstado(ruta.estado)))}${fila("Capacidad", `${ruta.capacidadPeso} kg · ${textoCantidad(ruta.capacidadCantidad, "paquete", "paquetes")}`)}${fila("Cargado", `${calculo.peso.toFixed(1)} kg facturables · ${textoCantidad(calculo.cantidad, "paquete", "paquetes")}`)}${resumenAmbiental}</dl>
 <div class="tabla-scroll"><table class="desglose"><caption>Envíos de la ruta</caption><thead><tr><th scope="col">Guía</th><th scope="col">Remitente → Destinatario</th><th scope="col">Contenido</th><th scope="col">Largo × Ancho × Alto</th><th scope="col" class="numero">Peso facturable</th></tr></thead><tbody>${filas || '<tr><td colspan="5" class="vacio">Sin envíos.</td></tr>'}</tbody></table></div>
 <div class="firmas"><p>Despachó: ____________________</p><p>Recibió: ____________________</p></div>
 </article>`;

@@ -81,3 +81,9 @@ Basada en la v2.2.0 (se conservó la arquitectura, la clave `ecoruta_estado_v5` 
 - Rangos de fechas sincronizados, modales mejorados y motivo de cancelación con contador.
 - Pesos real, volumétrico y facturable diferenciados; dimensiones uniformes Largo × Ancho × Alto.
 - Impresión A4 compacta sin controles ni páginas vacías.
+
+## Corrección de mensajes ambientales por modalidad (02-12-2026)
+- La comparación contra furgonetas individuales, el ahorro por consolidación, los viajes evitados y los kilómetros evitados se muestran y guardan únicamente para la modalidad marcada como consolidada.
+- Furgón eléctrico, Bicicleta de carga y Carga aérea muestran únicamente las emisiones estimadas de la ruta, incluso cuando transportan varios paquetes.
+- Las rutas no consolidadas guardan cero emisiones evitadas por consolidación; no se modificaron tarifas, factores de emisión, capacidades ni fórmulas del catálogo.
+- Se corrigió el singular y plural en los mensajes y en la guía de despacho: «1 paquete», «2 paquetes», «1 viaje» y «2 viajes».
